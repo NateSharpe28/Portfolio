@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "code": "COM101",
+    "title": "Programming Fundamentals",
+    "credits": 20,
+    "lecturer": "Dr Alan Pryce",
+    "course": "Computing"
+  },
+  {
+    "id": 2,
+    "code": "COM112",
+    "title": "Databases",
+    "credits": 20,
+    "lecturer": "Dr Fiona Hale",
+    "course": "Computing"
+  },
+  {
+    "id": 3,
+    "code": "COM205",
+    "title": "Web Development",
+    "credits": 20,
+    "lecturer": "Dr Alan Pryce",
+    "course": "Computing"
+  },
+  {
+    "id": 4,
+    "code": "COM230",
+    "title": "Software Testing",
+    "credits": 20,
+    "lecturer": "Dr Fiona Hale",
+    "course": "Computing"
+  },
+  {
+    "id": 5,
+    "code": "COM330",
+    "title": "Final Year Project",
+    "credits": 40,
+    "lecturer": "Dr Fiona Hale",
+    "course": "Computing"
+  },
+  {
+    "id": 6,
+    "code": "BUS110",
+    "title": "Principles of Marketing",
+    "credits": 20,
+    "lecturer": "Prof Karen Doyle",
+    "course": "Business"
+  },
+  {
+    "id": 7,
+    "code": "BUS120",
+    "title": "Business Accounting",
+    "credits": 20,
+    "lecturer": "Dr Simon Achebe",
+    "course": "Business"
+  },
+  {
+    "id": 8,
+    "code": "BUS220",
+    "title": "Finance for Managers",
+    "credits": 20,
+    "lecturer": "Dr Simon Achebe",
+    "course": "Business"
+  },
+  {
+    "id": 9,
+    "code": "BUS320",
+    "title": "Strategic Management",
+    "credits": 40,
+    "lecturer": "Prof Karen Doyle",
+    "course": "Business"
+  },
+  {
+    "id": 10,
+    "code": "PSY101",
+    "title": "Introduction to Psychology",
+    "credits": 40,
+    "lecturer": "Dr Leila Moradi",
+    "course": "Psychology"
+  },
+  {
+    "id": 11,
+    "code": "PSY210",
+    "title": "Research Methods",
+    "credits": 20,
+    "lecturer": "Dr Leila Moradi",
+    "course": "Psychology"
+  },
+  {
+    "id": 12,
+    "code": "PSY310",
+    "title": "Psychology Dissertation",
+    "credits": 40,
+    "lecturer": "Dr Grace Oyelaran",
+    "course": "Psychology"
+  },
+  {
+    "id": 13,
+    "code": "ENG130",
+    "title": "Engineering Mathematics",
+    "credits": 20,
+    "lecturer": "Dr Tomás Ruiz",
+    "course": "Engineering"
+  },
+  {
+    "id": 14,
+    "code": "ENG240",
+    "title": "Materials and Design",
+    "credits": 20,
+    "lecturer": "Dr Tomás Ruiz",
+    "course": "Engineering"
+  },
+  {
+    "id": 15,
+    "code": "ENG330",
+    "title": "Engineering Project",
+    "credits": 40,
+    "lecturer": "Dr Hannah Firth",
+    "course": "Engineering"
+  }
+]

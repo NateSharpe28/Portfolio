@@ -1,0 +1,290 @@
+[
+  {
+    "id": 1,
+    "student_number": "B00900107",
+    "name": "Ahmed Garcia",
+    "email": "ahmed.garcia@example.com",
+    "course": "Business",
+    "year_of_study": 2
+  },
+  {
+    "id": 2,
+    "student_number": "B00900114",
+    "name": "Bea Reid",
+    "email": "bea.reid@example.com",
+    "course": "Psychology",
+    "year_of_study": 2
+  },
+  {
+    "id": 3,
+    "student_number": "B00900121",
+    "name": "Leah Novak",
+    "email": "leah.novak@example.com",
+    "course": "Engineering",
+    "year_of_study": 1
+  },
+  {
+    "id": 4,
+    "student_number": "B00900128",
+    "name": "Lucas Kelly",
+    "email": "lucas.kelly@example.com",
+    "course": "Computing",
+    "year_of_study": 2
+  },
+  {
+    "id": 5,
+    "student_number": "B00900135",
+    "name": "Tom Reid",
+    "email": "tom.reid@example.com",
+    "course": "Business",
+    "year_of_study": 2
+  },
+  {
+    "id": 6,
+    "student_number": "B00900142",
+    "name": "Ciaran Clarke",
+    "email": "ciaran.clarke@example.com",
+    "course": "Psychology",
+    "year_of_study": 3
+  },
+  {
+    "id": 7,
+    "student_number": "B00900149",
+    "name": "Omar Evans",
+    "email": "omar.evans@example.com",
+    "course": "Engineering",
+    "year_of_study": 1
+  },
+  {
+    "id": 8,
+    "student_number": "B00900156",
+    "name": "Oscar Ward",
+    "email": "oscar.ward@example.com",
+    "course": "Computing",
+    "year_of_study": 2
+  },
+  {
+    "id": 9,
+    "student_number": "B00900163",
+    "name": "Samuel Walsh",
+    "email": "samuel.walsh@example.com",
+    "course": "Business",
+    "year_of_study": 3
+  },
+  {
+    "id": 10,
+    "student_number": "B00900170",
+    "name": "Jack Okafor",
+    "email": "jack.okafor@example.com",
+    "course": "Psychology",
+    "year_of_study": 1
+  },
+  {
+    "id": 11,
+    "student_number": "B00900177",
+    "name": "Erin Doyle",
+    "email": "erin.doyle@example.com",
+    "course": "Engineering",
+    "year_of_study": 2
+  },
+  {
+    "id": 12,
+    "student_number": "B00900184",
+    "name": "Tom Quinn",
+    "email": "tom.quinn@example.com",
+    "course": "Computing",
+    "year_of_study": 1
+  },
+  {
+    "id": 13,
+    "student_number": "B00900191",
+    "name": "Liam Chen",
+    "email": "liam.chen@example.com",
+    "course": "Business",
+    "year_of_study": 2
+  },
+  {
+    "id": 14,
+    "student_number": "B00900198",
+    "name": "Priya Garcia",
+    "email": "priya.garcia@example.com",
+    "course": "Psychology",
+    "year_of_study": 1
+  },
+  {
+    "id": 15,
+    "student_number": "B00900205",
+    "name": "Hannah Mensah",
+    "email": "hannah.mensah@example.com",
+    "course": "Engineering",
+    "year_of_study": 2
+  },
+  {
+    "id": 16,
+    "student_number": "B00900212",
+    "name": "Lucas Hughes",
+    "email": "lucas.hughes@example.com",
+    "course": "Computing",
+    "year_of_study": 2
+  },
+  {
+    "id": 17,
+    "student_number": "B00900219",
+    "name": "Amara Nguyen",
+    "email": "amara.nguyen@example.com",
+    "course": "Business",
+    "year_of_study": 2
+  },
+  {
+    "id": 18,
+    "student_number": "B00900226",
+    "name": "Ahmed Wilson",
+    "email": "ahmed.wilson@example.com",
+    "course": "Psychology",
+    "year_of_study": 3
+  },
+  {
+    "id": 19,
+    "student_number": "B00900233",
+    "name": "Ahmed Singh",
+    "email": "ahmed.singh@example.com",
+    "course": "Engineering",
+    "year_of_study": 1
+  },
+  {
+    "id": 20,
+    "student_number": "B00900240",
+    "name": "Liam Silva",
+    "email": "liam.silva@example.com",
+    "course": "Computing",
+    "year_of_study": 2
+  },
+  {
+    "id": 21,
+    "student_number": "B00900247",
+    "name": "Ciaran Garcia",
+    "email": "ciaran.garcia@example.com",
+    "course": "Business",
+    "year_of_study": 1
+  },
+  {
+    "id": 22,
+    "student_number": "B00900254",
+    "name": "Aisha Clarke",
+    "email": "aisha.clarke@example.com",
+    "course": "Psychology",
+    "year_of_study": 2
+  },
+  {
+    "id": 23,
+    "student_number": "B00900261",
+    "name": "Nadia Garcia",
+    "email": "nadia.garcia@example.com",
+    "course": "Engineering",
+    "year_of_study": 1
+  },
+  {
+    "id": 24,
+    "student_number": "B00900268",
+    "name": "Megan Chen",
+    "email": "megan.chen@example.com",
+    "course": "Computing",
+    "year_of_study": 1
+  },
+  {
+    "id": 25,
+    "student_number": "B00900275",
+    "name": "Ruby Ahmed",
+    "email": "ruby.ahmed@example.com",
+    "course": "Business",
+    "year_of_study": 1
+  },
+  {
+    "id": 26,
+    "student_number": "B00900282",
+    "name": "Lily Clarke",
+    "email": "lily.clarke@example.com",
+    "course": "Psychology",
+    "year_of_study": 1
+  },
+  {
+    "id": 27,
+    "student_number": "B00900289",
+    "name": "Yusuf Taylor",
+    "email": "yusuf.taylor@example.com",
+    "course": "Engineering",
+    "year_of_study": 1
+  },
+  {
+    "id": 28,
+    "student_number": "B00900296",
+    "name": "Priya Evans",
+    "email": "priya.evans@example.com",
+    "course": "Computing",
+    "year_of_study": 1
+  },
+  {
+    "id": 29,
+    "student_number": "B00900303",
+    "name": "Mateo Quinn",
+    "email": "mateo.quinn@example.com",
+    "course": "Business",
+    "year_of_study": 3
+  },
+  {
+    "id": 30,
+    "student_number": "B00900310",
+    "name": "Grace Silva",
+    "email": "grace.silva@example.com",
+    "course": "Psychology",
+    "year_of_study": 1
+  },
+  {
+    "id": 31,
+    "student_number": "B00900317",
+    "name": "Grace Brown",
+    "email": "grace.brown@example.com",
+    "course": "Engineering",
+    "year_of_study": 3
+  },
+  {
+    "id": 32,
+    "student_number": "B00900324",
+    "name": "Liam Foster",
+    "email": "liam.foster@example.com",
+    "course": "Computing",
+    "year_of_study": 1
+  },
+  {
+    "id": 33,
+    "student_number": "B00900331",
+    "name": "Ava Singh",
+    "email": "ava.singh@example.com",
+    "course": "Business",
+    "year_of_study": 3
+  },
+  {
+    "id": 34,
+    "student_number": "B00900338",
+    "name": "Owen Novak",
+    "email": "owen.novak@example.com",
+    "course": "Psychology",
+    "year_of_study": 2
+  },
+  {
+    "id": 35,
+    "student_number": "B00900345",
+    "name": "Mei Kelly",
+    "email": "mei.kelly@example.com",
+    "course": "Engineering",
+    "year_of_study": 3
+  },
+  {
+    "id": 36,
+    "student_number": "B00900352",
+    "name": "Ruby Chen",
+    "email": "ruby.chen@example.com",
+    "course": "Computing",
+    "year_of_study": 1
+  }
+]

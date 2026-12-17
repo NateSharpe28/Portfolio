@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Add a module{% endblock %}
+
+{% block content %}
+<header class="page-heading">
+    <div>
+        <p class="eyebrow">Course catalogue</p>
+        <h1>Add a module</h1>
+        <p class="lede">Enter the module details to add a new row to the catalogue.</p>
+    </div>
+</header>
+
+{% if errors %}
+<div class="alert alert-danger" role="alert" aria-labelledby="module-error-heading">
+    <p id="module-error-heading"><strong>Please fix these problems:</strong></p>
+    <ul class="mb-0">
+        {% for error in errors %}
+        <li>
+            {% if "module code" in error|lower %}
+            <a href="#code">{{ error }}</a>
+            {% elif "title" in error|lower %}
+            <a href="#title">{{ error }}</a>
+            {% elif "credits" in error|lower %}
+            <a href="#credits">{{ error }}</a>
+            {% elif "lecturer" in error|lower %}
+            <a href="#lecturer">{{ error }}</a>
+            {% elif "course" in error|lower %}
+            <a href="#course">{{ error }}</a>
+            {% elif "maximum students" in error|lower %}
+            <a href="#max_students">{{ error }}</a>
+            {% else %}
+            {{ error }}
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<form id="module-form" class="form-layout" method="post"
+      action="{{ url_for('create_module') }}">
+    <div class="mb-3">
+        <label for="code" class="form-label">Module code</label>
+        <input id="code" name="code" class="form-control"
+               value="{{ values.code }}" required maxlength="20">
+    </div>
+    <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input id="title" name="title" class="form-control"
+               value="{{ values.title }}" required maxlength="120">
+    </div>
+    <div class="mb-3">
+        <label for="credits" class="form-label">Credits</label>
+        <select id="credits" name="credits" class="form-select" required>
+            <option value="">Choose credits</option>
+            <option value="20"{% if values.credits == "20" %} selected{% endif %}>20</option>
+            <option value="40"{% if values.credits == "40" %} selected{% endif %}>40</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="lecturer" class="form-label">Lecturer</label>
+        <input id="lecturer" name="lecturer" class="form-control"
+               value="{{ values.lecturer }}" required maxlength="120">
+    </div>
+    <div class="mb-3">
+        <label for="course" class="form-label">Course</label>
+        <input id="course" name="course" class="form-control"
+               value="{{ values.course }}" required maxlength="120">
+    </div>
+    <div class="mb-3">
+        <label for="max_students" class="form-label">Maximum students</label>
+        <input id="max_students" name="max_students" type="number"
+               class="form-control" value="{{ values.max_students }}"
+               required min="10" max="200">
+    </div>
+    
+    <button class="btn btn-primary" type="submit">Add module</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('show_modules') }}">Cancel</a>
+</form>
+{% endblock %}

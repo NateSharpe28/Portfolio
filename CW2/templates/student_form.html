@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Add a student{% endblock %}
+
+{% block content %}
+<header class="page-heading">
+    <div>
+        <p class="eyebrow">Student records</p>
+        <h1>Add a student</h1>
+        <p class="lede">Enter the student's details to add them to the directory.</p>
+    </div>
+    <button class="btn btn-primary" type="submit" form="student-form">Save student</button>
+</header>
+{% if errors %}
+<div class="alert alert-danger error-summary" role="alert" aria-labelledby="error-summary-heading">
+    <p id="error-summary-heading" class="mb-2">
+        <strong>Please fix {{ errors|length }} problem{% if errors|length != 1 %}s{% endif %}:</strong>
+    </p>
+    <ul class="mb-0">
+        {% for error in errors %}
+        <li>{{ error }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+<form id="student-form" class="form-layout" method="post">
+    <div class="mb-3">
+        <label for="student_number" class="form-label">Student number</label>
+        <input id="student_number" name="student_number" class="form-control"
+               value="{{ values.student_number }}" required maxlength="20"
+               aria-describedby="student-number-hint">
+        <span id="student-number-hint" class="field-error">Required. Maximum 20 characters.</span>
+    </div>
+    <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input id="name" name="name" class="form-control"
+               value="{{ values.name }}" required maxlength="120"
+               aria-describedby="name-hint">
+        <span id="name-hint" class="field-error">Required. Maximum 120 characters.</span>
+    </div>
+    <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input id="email" name="email" type="email" class="form-control"
+               value="{{ values.email }}" required maxlength="120"
+               aria-describedby="email-hint">
+        <span id="email-hint" class="field-error">Enter a valid email address containing @.</span>
+    </div>
+    <div class="mb-3">
+        <label for="course" class="form-label">Course</label>
+        <input id="course" name="course" class="form-control"
+               value="{{ values.course }}" required maxlength="120"
+               aria-describedby="course-hint">
+        <span id="course-hint" class="field-error">Required. Maximum 120 characters.</span>
+    </div>
+    <div class="mb-3">
+        <label for="year_of_study" class="form-label">Year of study</label>
+        <input id="year_of_study" name="year_of_study" type="number"
+               class="form-control" value="{{ values.year_of_study }}"
+               required min="1" max="4"
+               aria-describedby="year-hint">
+        <span id="year-hint" class="field-error">Enter a whole number from 1 to 4.</span>
+    </div>
+    <button class="btn btn-primary" type="submit">Save student</button>
+</form>
+{% endblock %}

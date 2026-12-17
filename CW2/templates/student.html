@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}{{ student.name }}{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{{ url_for('show_students') }}">← Back to students</a>
+<header class="page-heading">
+    <div class="profile-heading mb-0">
+        <div class="avatar" aria-hidden="true">{{ student.name[:1]|upper }}</div>
+        <div>
+            <p class="eyebrow">Student profile</p>
+            <h1>{{ student.name }}</h1>
+            <p class="lede">{{ student.student_number }}</p>
+        </div>
+    </div>
+    <div class="toolbar">
+        <a class="btn btn-primary" href="{{ url_for('edit_student', student_number=student.student_number) }}">Edit student</a>
+        <form action="{{ url_for('delete_student', student_number=student.student_number) }}"
+              method="post"
+              onsubmit="return confirm('Remove this student and their enrolments?');">
+            <button class="btn btn-outline-danger" type="submit">Remove student</button>
+        </form>
+    </div>
+</header>
+
+<section class="info-grid" aria-label="Student information">
+    <article class="info-card">
+        <div class="info-label">Email</div>
+        <div class="info-value"><a href="mailto:{{ student.email }}">{{ student.email }}</a></div>
+    </article>
+    <article class="info-card">
+        <div class="info-label">Course</div>
+        <div class="info-value">{{ student.course }}</div>
+    </article>
+    <article class="info-card">
+        <div class="info-label">Year of study</div>
+        <div class="info-value">Year {{ student.year_of_study }}</div>
+    </article>
+    <article class="info-card">
+        <div class="info-label">Credits enrolled</div>
+        <div class="info-value">{{ total }}</div>
+    </article>
+</section>
+
+<div class="section-heading">
+    <h2>Enrolled modules</h2>
+    <span class="badge">{{ enrolments|length }} module{% if enrolments|length != 1 %}s{% endif %}</span>
+</div>
+<section class="table-card" aria-label="Enrolled modules">
+    {% if enrolments %}
+    <div class="table-responsive table-wrap">
+        <table>
+            <caption class="visually-hidden">Modules enrolled by {{ student.name }}, including credits, academic years, and marks</caption>
+            <thead>
+                <tr>
+                    <th>Module code</th>
+                    <th>Module</th>
+                    <th class="text-end">Credits</th>
+                    <th>Lecturer</th>
+                    <th class="text-end">Academic year</th>
+                    <th class="text-end">Mark</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for enrolment in enrolments %}
+                <tr>
+                    <td><span class="badge">{{ enrolment.module.code }}</span></td>
+                    <td><strong>{{ enrolment.module.title }}</strong></td>
+                    <td class="text-end">{{ enrolment.module.credits }}</td>
+                    <td>{{ enrolment.module.lecturer }}</td>
+                    <td class="text-end">{{ enrolment.academic_year }}</td>
+                    <td class="text-end">{% if enrolment.mark is not none %}<span class="badge">{{ enrolment.mark }}</span>{% else %}<span class="subtle">Not marked</span>{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <strong>No modules enrolled</strong>
+        <span>This student's module enrolments will appear here.</span>
+    </div>
+    {% endif %}
+    {% if enrolments %}
+    <div class="table-caption">Total credits: <span class="credit-total">{{ total }}</span></div>
+    {% endif %}
+</section>
+{% endblock %}

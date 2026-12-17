@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Choose student to edit{% endblock %}
+
+{% block content %}
+<header class="page-heading">
+    <div>
+        <p class="eyebrow">Student directory</p>
+        <h1>Choose a student to edit</h1>
+        <p class="lede">Select a student to open their edit form.</p>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('new_student') }}">Add student</a>
+</header>
+
+<section class="table-card" aria-label="Choose a student to edit">
+    {% if students %}
+    <div class="table-responsive table-wrap">
+        <table>
+            <caption class="visually-hidden">Choose a student by name, student number, or course to open their edit form</caption>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Student number</th>
+                    <th>Course</th>
+                    <th><span class="visually-hidden">Actions</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td><strong>{{ student.name }}</strong></td>
+                    <td>{{ student.student_number }}</td>
+                    <td>{{ student.course }}</td>
+                    <td>
+                        <a class="btn btn-primary btn-sm"
+                           href="{{ url_for('edit_student', student_number=student.student_number) }}">
+                            Edit
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <strong>No students found</strong>
+        <a href="{{ url_for('new_student') }}">Add a student</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

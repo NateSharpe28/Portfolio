@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Edit student{% endblock %}
+
+{% block content %}
+<header class="page-heading">
+    <div>
+        <p class="eyebrow">Student records</p>
+        <h1>Edit student</h1>
+        <p class="lede">Update this student's details, then save your changes.</p>
+    </div>
+    <button class="btn btn-primary" type="submit" form="edit-student-form">Save changes</button>
+</header>
+
+{% if errors %}
+<div class="alert alert-danger" role="alert" aria-labelledby="edit-error-heading">
+    <p id="edit-error-heading"><strong>Please fix these problems:</strong></p>
+    <ul class="mb-0">
+        {% for error in errors %}
+        <li>
+            {% if "student number" in error|lower %}
+            <a href="#student_number">{{ error }}</a>
+            {% elif "email" in error|lower %}
+            <a href="#email">{{ error }}</a>
+            {% elif "student" in error|lower %}
+            <a href="#student_number">{{ error }}</a>
+            {% elif "name" in error|lower %}
+            <a href="#name">{{ error }}</a>
+            {% elif "course" in error|lower %}
+            <a href="#course">{{ error }}</a>
+            {% elif "year" in error|lower %}
+            <a href="#year_of_study">{{ error }}</a>
+            {% else %}
+            {{ error }}
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<form id="edit-student-form" class="form-layout" method="post"
+      action="{{ url_for('update_student', student_number=values.student_number) }}">
+    <div class="mb-3">
+        <label for="student_number" class="form-label">Student number</label>
+        <input id="student_number" name="student_number" class="form-control"
+               value="{{ values.student_number }}" readonly>
+    </div>
+    <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input id="name" name="name" class="form-control"
+               value="{{ values.name }}" required maxlength="120">
+    </div>
+    <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input id="email" name="email" type="email" class="form-control"
+               value="{{ values.email }}" required maxlength="120">
+    </div>
+    <div class="mb-3">
+        <label for="course" class="form-label">Course</label>
+        <input id="course" name="course" class="form-control"
+               value="{{ values.course }}" required maxlength="120">
+    </div>
+    <div class="mb-3">
+        <label for="year_of_study" class="form-label">Year of study</label>
+        <input id="year_of_study" name="year_of_study" type="number"
+               class="form-control" value="{{ values.year_of_study }}"
+               required min="1" max="4">
+    </div>
+    <button class="btn btn-primary" type="submit">Save changes</button>
+    <a class="btn btn-secondary"
+       href="{{ url_for('show_student', student_number=values.student_number) }}">Cancel</a>
+</form>
+{% endblock %}

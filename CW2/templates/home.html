@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">University management</p>
+        <h1>Your campus directory, all in one place.</h1>
+        <p class="lede">Browse student records, explore course modules, and see enrolment information in one simple dashboard.</p>
+        <div class="hero-actions">
+            <a class="button button-light" href="{{ url_for('show_students') }}">Browse students</a>
+            <a class="button button-outline" href="{{ url_for('show_modules') }}">Explore modules</a>
+        </div>
+    </div>
+</section>
+
+<section class="stats-grid" aria-label="University data summary">
+    <article class="stat-card summary-card">
+        <div class="stat-label">Registered students</div>
+        <div class="stat-value">{{ counts.students }}</div>
+    </article>
+    <article class="stat-card summary-card">
+        <div class="stat-label">Available modules</div>
+        <div class="stat-value">{{ counts.modules }}</div>
+    </article>
+    <article class="stat-card summary-card">
+        <div class="stat-label">Total enrolments</div>
+        <div class="stat-value">{{ counts.enrolments }}</div>
+    </article>
+</section>
+
+<section>
+    <div class="section-heading">
+        <h2>Get started</h2>
+    </div>
+    <div class="stats-grid">
+        <article class="panel stat-card">
+            <p class="eyebrow">Student directory</p>
+            <h2>Find a student</h2>
+            <p class="lede">Search the student list by name, student number, or course.</p>
+            <p class="quick-link"><a class="text-link" href="{{ url_for('show_students') }}">View all students →</a></p>
+        </article>
+        <article class="panel stat-card">
+            <p class="eyebrow">Module catalogue</p>
+            <h2>Explore modules</h2>
+            <p class="lede">Browse module details and see who is enrolled on each one.</p>
+            <p class="quick-link"><a class="text-link" href="{{ url_for('show_modules') }}">View all modules →</a></p>
+        </article>
+    </div>
+</section>
+{% endblock %}

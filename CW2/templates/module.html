@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}{{ module.code }} · {{ module.title }}{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{{ url_for('show_modules') }}">← Back to modules</a>
+<header class="page-heading">
+    <div>
+        <p class="eyebrow">Module details</p>
+        <h1>{{ module.title }}</h1>
+        <p class="lede">{{ module.code }} <span aria-hidden="true">·</span> {{ module.course }}</p>
+    </div>
+</header>
+
+<section class="module-summary" aria-label="Module information">
+    <article class="info-card">
+        <div class="info-label">Module code</div>
+        <div class="info-value">{{ module.code }}</div>
+    </article>
+    <article class="info-card">
+        <div class="info-label">Credits</div>
+        <div class="info-value">{{ module.credits }}</div>
+    </article>
+    <article class="info-card">
+        <div class="info-label">Lecturer</div>
+        <div class="info-value">{{ module.lecturer }}</div>
+    </article>
+</section>
+
+<div class="section-heading">
+    <h2>Enrolled students</h2>
+    <span class="badge">{{ enrolments|length }} enrolled</span>
+</div>
+<section class="table-card" aria-label="Enrolled students">
+    {% if enrolments %}
+    <div class="table-responsive table-wrap">
+        <table>
+            <caption class="visually-hidden">Students enrolled on {{ module.code }} {{ module.title }}, including academic years and marks</caption>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Student number</th>
+                    <th>Email</th>
+                    <th class="text-end">Academic year</th>
+                    <th class="text-end">Mark</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for enrolment in enrolments %}
+                <tr>
+                    <td><a href="{{ url_for('show_student', student_number=enrolment.student.student_number) }}"><strong>{{ enrolment.student.name }}</strong></a></td>
+                    <td>{{ enrolment.student.student_number }}</td>
+                    <td><a href="mailto:{{ enrolment.student.email }}">{{ enrolment.student.email }}</a></td>
+                    <td class="text-end">{{ enrolment.academic_year }}</td>
+                    <td class="text-end">{% if enrolment.mark is not none %}<span class="badge">{{ enrolment.mark }}</span>{% else %}<span class="subtle">Not marked</span>{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <strong>No enrolments yet</strong>
+        <span>Students enrolled on this module will appear here.</span>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

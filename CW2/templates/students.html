@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Students{% endblock %}
+
+{% block content %}
+<header class="page-heading">
+    <div>
+        <p class="eyebrow">Directory</p>
+        <h1>Students</h1>
+        <p class="lede">Browse student records and view each student's enrolled modules.</p>
+    </div>
+    <div class="toolbar">
+        <a class="btn btn-primary" href="{{ url_for('new_student') }}">Add student</a>
+        <form class="search-form" action="{{ url_for('show_students') }}" method="get" role="search">
+            <input class="search-input" type="search" name="q" value="{{ term }}" placeholder="Search name, number, or course" aria-label="Search students">
+            <button class="button" type="submit">Search</button>
+        </form>
+    </div>
+</header>
+
+<section class="table-card" aria-label="Student records">
+    {% if students %}
+    <div class="table-responsive table-wrap">
+        <table>
+            <caption class="visually-hidden">Student names, numbers, email addresses, courses, and years of study</caption>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Student number</th>
+                    <th>Email</th>
+                    <th>Course</th>
+                    <th class="text-end">Year</th>
+                    <th><span class="visually-hidden">Student actions</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td><strong>{{ student.name }}</strong></td>
+                    <td>{{ student.student_number }}</td>
+                    <td><a href="mailto:{{ student.email }}">{{ student.email }}</a></td>
+                    <td>{{ student.course }}</td>
+                    <td class="text-end"><span class="badge">Year {{ student.year_of_study }}</span></td>
+                    <td>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a class="text-link" href="{{ url_for('show_student', student_number=student.student_number) }}">
+                                <span class="visually-hidden">View student </span>View→</a>
+                            <a class="btn btn-sm student-action-edit"
+                               aria-label="Edit {{ student.name }}"
+                               href="{{ url_for('edit_student', student_number=student.student_number) }}">
+                                Edit
+                            </a>
+                            <form action="{{ url_for('delete_student', student_number=student.student_number) }}"
+                                  method="post"
+                                  onsubmit="return confirm('Remove this student and their enrolments?');">
+                                <button class="btn btn-sm student-action-delete"
+                                        type="submit"
+                                        aria-label="Delete {{ student.name }}">
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="table-caption">{{ students|length }} student{% if students|length != 1 %}s{% endif %}{% if term %} matching “{{ term }}”{% endif %}</div>
+    {% else %}
+    <div class="empty-state">
+        <strong>No students found</strong>
+        {% if term %}<span>Try a different name, student number, or course.</span>{% else %}<span>There are no student records to show yet.</span>{% endif %}
+    </div>
+    {% endif %}
+</section>
+{% if page_count > 1 %}
+<nav class="pagination" aria-label="Student pages">
+    {% if page > 1 %}
+    <a class="page-link" href="{{ url_for('show_students', q=term, page=page-1) }}">Previous</a>
+    {% else %}
+    <span class="page-link disabled">Previous</span>
+    {% endif %}
+    <span class="page-info">Page {{ page }} of {{ page_count }}</span>
+    {% if page < page_count %}
+    <a class="page-link" href="{{ url_for('show_students', q=term, page=page+1) }}">Next</a>
+    {% else %}
+    <span class="page-link disabled">Next</span>
+    {% endif %}
+</nav>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Modules{% endblock %}
+
+{% block content %}
+<header class="page-heading">
+    <div>
+        <p class="eyebrow">Course catalogue</p>
+        <h1>Modules</h1>
+        <p class="lede">Explore module details and open a module to view its enrolled students.</p>
+    </div>
+    <div class="toolbar">
+        <form class="search-form" action="{{ url_for('search_modules') }}" method="get" role="search">
+            <input class="search-input" type="search" name="q" value="{{ term }}" placeholder="Search title, code, or course" aria-label="Search modules">
+
+        <label for= "min_max_students">Maximum Capacity</label>
+        <input id = "min_max_students" name="min_max_students" type="number" min="0" step="1" value="{{min_max_students }}"
+        class="search-input" aria-label="Minimum module capacity">
+        {% if filter_error %}
+        <div class="alert alert-danger" role="alert">{{ filter_error}}</div>
+        {% endif%}
+
+
+            <button class="button" type="submit">Search</button>
+        </form>
+    </div>
+</header>
+
+<section class="table-card" aria-label="Module catalogue">
+    {% if modules %}
+    <div class="table-responsive table-wrap">
+        <table>
+            <caption class="visually-hidden">Module catalogue showing module codes, titles,courses,credits,
+                lecturers and maximum student capacity
+            </caption>
+            <thead>
+                <tr>
+                    <th>Module code</th>
+                    <th>Module</th>
+                    <th>Course</th>
+                    <th class="text-end">Credits</th>
+                    <th>Lecturer</th>
+                    <th class="text-end">Maximum students</th>
+                    <th><span class="visually-hidden">Details</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for module in modules %}
+                <tr>
+                    <td><span class="badge">{{ module.code }}</span></td>
+                    <td><strong>{{ module.title }}</strong></td>
+                    <td>{{ module.course }}</td>
+                    <td class="text-end">{{ module.credits }}</td>
+                    <td>{{ module.lecturer }}</td>
+                    <td class="text-end">{{ module.max_students }}</td>
+                    <td>
+                        <a class="text-link"
+                           href="{{ url_for('show_module_enrolments', module_id=module.id) }}"
+                           aria-label="View enrolments for {{ module.code }} {{ module.title }}">
+                            Enrolments →
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="table-caption">{{ modules|length }} module{% if modules|length != 1 %}s{% endif %}{% if term %} matching “{{ term }}”{% endif %}</div>
+    {% else %}
+    <div class="empty-state">
+        <strong>No modules found</strong>
+        {% if term %}<span>Try another module title, code, or course.</span>{% else %}<span>There are no modules to show yet.</span>{% endif %}
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
